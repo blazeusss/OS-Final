@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="CSSos.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OS Simulator</title>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-card">
+        <h2>🔐 OS Simulator Login</h2>
+        <input id="username" type="text" placeholder="Username">
+        <input id="password" type="password" placeholder="Password">
+        <button onclick="login()">Sign In</button>
+        <p id="loginMsg"></p>
+        <div class="demo-info">
+            <strong>Demo Credentials:</strong><br>
+            Username: <strong>admin</strong><br>
+            Password: <strong>1234</strong>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+    <div class="container">
+        <div class="header">
+            <h1>🖥️ OS Algorithms Simulator</h1>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="active" onclick="showTab('cpu')">CPU Scheduling</button>
+            <button onclick="showTab('page')">Page Replacement</button>
+        </div>
+
+        <!-- CPU SCHEDULING -->
+        <div id="cpu" class="card active">
+            <h2>⏳ CPU Scheduling (FCFS)</h2>
+            
+            <div class="info-box">
+                First Come First Serve - Processes are executed in arrival order
+            </div>
+            
+            <h3 style="margin-bottom: 10px; font-size: 16px;">Add Process</h3>
+            <div class="form-row">
+                <div class="form-group" style="margin: 0;">
+                    <input id="processName" type="text" placeholder="Process Name (e.g., P1)">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <input id="arrivalTime" type="number" min="0" placeholder="Arrival Time">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <input id="burstTime" type="number" min="1" placeholder="Burst Time">
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" onclick="addProcess()">➕ Add Process</button>
+            
+            <div class="process-list" id="processList">
+                <p style="text-align: center; color: #999;">No processes added yet</p>
+            </div>
+            
+            <button class="btn btn-primary" onclick="runCPU()">🚀 Run Simulation</button>
+            <button class="btn btn-danger" onclick="clearCPU()">Clear All</button>
+            
+            <div id="results"></div>
+        </div>
+
+        <!-- PAGE REPLACEMENT -->
+        <div id="page" class="card">
+            <h2>📄 Page Replacement (FIFO)</h2>
+            
+            <div class="info-box">
+                First In First Out - The oldest page in memory is replaced first
+            </div>
+            
+            <div class="form-group">
+                <label>Reference String (space-separated numbers)</label>
+                <input id="refString" type="text" placeholder="e.g., 7 0 1 2 0 3 0 4 2 3" value="7 0 1 2 0 3 0 4 2 3">
+            </div>
+            
+            <div class="form-group">
+                <label>Number of Frames</label>
+                <input id="frames" type="number" min="1" max="10" value="3">
+            </div>
+            
+            <button class="btn btn-primary" onclick="runPage()">🚀 Run Simulation</button>
+            <button class="btn btn-danger" onclick="clearPage()">Clear</button>
+            
+            <div id="page_results"></div>
+        </div>
+    </div>
+</div>
+
+<script src="JSos.js"></script>
+</body>
+</html>
